@@ -2,9 +2,7 @@
 
 # Status
 * Cameras do not work.
-* Ringtones do not work.
 * Sound works by removing `flags="AUDIO_OUTPUT_FLAG_MULTI_CH"` on `/vendor/etc/audio_policy_configuration.xml`
-* File picker do not work.
 
 Please make a issue for things that do not work that *arent* on this list.
 
