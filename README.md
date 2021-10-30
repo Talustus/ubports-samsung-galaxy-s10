@@ -1,10 +1,10 @@
 # Ubuntu Touch for Samsung Galaxy S10, S10e, S10+ Exynos (beyondxlte)
 
 # Status
-* Cameras do not work.
-* Sound works by removing `flags="AUDIO_OUTPUT_FLAG_MULTI_CH"` on `/vendor/etc/audio_policy_configuration.xml`
+Check https://devices.ubuntu-touch.io/device/beyondxlte/ for up-to-date status.
 
-Please make a issue for things that do not work that *arent* on this list.
+
+Please make a issue for things that do not work that *arent* on the page.
 
 # Building
 
@@ -20,9 +20,9 @@ To build by hand, run these commands;
 
 To install, follow these steps;
 
-- Flash [this](https://forum.xda-developers.com/t/rom-exynos-lineageos-18-1-for-s10e-s10-s10-v2-2-update-2021-07-23.4076585/) rom (Make sure that you flash the 17.1 version of it)
+- Get the vendor image for your device from [here](https://github.com/temp-utvendor/prebuilt-vendor-images)
 - Wipe data and system
 - Flash ubuntu.img onto system
 - Flash boot.img onto boot
-- (optional) to make sound work, remove any signs of `flags="AUDIO_OUTPUT_FLAG_MULTI_CH"` off of `/vendor/etc/audio_policy_configuration.xml`
+- Flash vendor image onto vendor
 
