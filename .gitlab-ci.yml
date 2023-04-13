@@ -17,7 +17,8 @@ flashable-beyond0lte:
   stage: deploy
   script:
     - apt update
-    - apt install -y img2simg jq sudo wget xz-utils
+    - apt install -y git img2simg jq sudo wget xz-utils
+    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
     - ln -s deviceinfo-beyond0lte deviceinfo
     - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
     - ./build/fetch-and-prepare-latest-ota.sh "16.04/arm64/android9/devel" "$DEVICE" ota
@@ -33,7 +34,8 @@ devel-flashable-beyond0lte:
   stage: deploy
   script:
     - apt update
-    - apt install -y img2simg jq sudo wget xz-utils
+    - apt install -y git img2simg jq sudo wget xz-utils
+    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
     - ln -s deviceinfo-beyond0lte deviceinfo
     - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
     - ./build/prepare-fake-ota.sh out/device_$DEVICE.tar.xz ota
@@ -62,7 +64,8 @@ flashable-beyond2lte:
   stage: deploy
   script:
     - apt update
-    - apt install -y img2simg jq sudo wget xz-utils
+    - apt install -y git img2simg jq sudo wget xz-utils
+    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
     - ln -s deviceinfo-beyond2lte deviceinfo
     - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
     - ./build/fetch-and-prepare-latest-ota.sh "16.04/arm64/android9/devel" "$DEVICE" ota
@@ -78,7 +81,8 @@ devel-flashable-beyond2lte:
   stage: deploy
   script:
     - apt update
-    - apt install -y img2simg jq sudo wget xz-utils
+    - apt install -y git img2simg jq sudo wget xz-utils
+    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
     - ln -s deviceinfo-beyond2lte deviceinfo
     - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
     - ./build/prepare-fake-ota.sh out/device_$DEVICE.tar.xz ota
@@ -107,7 +111,8 @@ flashable-beyond1lte:
   stage: deploy
   script:
     - apt update
-    - apt install -y img2simg jq sudo wget xz-utils
+    - apt install -y git img2simg jq sudo wget xz-utils
+    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
     - ln -s deviceinfo-beyond1lte deviceinfo
     - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
     - ./build/fetch-and-prepare-latest-ota.sh "16.04/arm64/android9/devel" "$DEVICE" ota
@@ -123,7 +128,8 @@ devel-flashable-beyond1lte:
   stage: deploy
   script:
     - apt update
-    - apt install -y img2simg jq sudo wget xz-utils
+    - apt install -y git img2simg jq sudo wget xz-utils
+    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
     - ln -s deviceinfo-beyond1lte deviceinfo
     - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
     - ./build/prepare-fake-ota.sh out/device_$DEVICE.tar.xz ota
