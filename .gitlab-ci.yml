@@ -35,17 +35,16 @@ devel-flashable-beyond0lte:
   script:
     - apt update
     - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
+    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools -b halium-12 build
     - ln -s deviceinfo-beyond0lte deviceinfo
     - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
     - ./build/prepare-fake-ota.sh out/device_$DEVICE.tar.xz ota
     - mkdir -p out
     - ./build/system-image-from-ota.sh ota/ubuntu_command out
-    - mv out/rootfs.img out/ubuntu.img
   artifacts:
     paths:
       - out/boot.img
-      - out/ubuntu.img
+      - out/system.img
 
 build-beyond2lte:
   stage: build
@@ -82,17 +81,16 @@ devel-flashable-beyond2lte:
   script:
     - apt update
     - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
+    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools -b halium-12 build
     - ln -s deviceinfo-beyond2lte deviceinfo
     - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
     - ./build/prepare-fake-ota.sh out/device_$DEVICE.tar.xz ota
     - mkdir -p out
     - ./build/system-image-from-ota.sh ota/ubuntu_command out
-    - mv out/rootfs.img out/ubuntu.img
   artifacts:
     paths:
       - out/boot.img
-      - out/ubuntu.img
+      - out/system.img
 
 build-beyond1lte:
   stage: build
@@ -129,14 +127,13 @@ devel-flashable-beyond1lte:
   script:
     - apt update
     - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
+    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools -b halium-12 build
     - ln -s deviceinfo-beyond1lte deviceinfo
     - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
     - ./build/prepare-fake-ota.sh out/device_$DEVICE.tar.xz ota
     - mkdir -p out
     - ./build/system-image-from-ota.sh ota/ubuntu_command out
-    - mv out/rootfs.img out/ubuntu.img
   artifacts:
     paths:
       - out/boot.img
-      - out/ubuntu.img
+      - out/system.img
