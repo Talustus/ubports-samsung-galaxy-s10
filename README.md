@@ -1,4 +1,4 @@
-# Ubuntu Touch for Samsung Galaxy S10, S10e, S10+, Note 10 Exynos (beyondxlte, d1)
+# Ubuntu Touch for Samsung Galaxy S10, S10e, S10+, Note10, Note10+ Exynos (beyondxlte, d1, d1x, d2s, d2x)
 
 # Status
 Check https://devices.ubuntu-touch.io/device/beyondxlte/ for up-to-date status.
