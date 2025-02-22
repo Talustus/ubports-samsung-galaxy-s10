@@ -1,323 +1,170 @@
+include:
+  - https://gitlab.com/ubports/porting/community-ports/halium-generic-adaptation-build-tools/-/raw/main/gsi-port-ci.yml
+
 image: ubuntu:20.04
 
+build:
+  rules:
+   - when: never
+
+flashable:
+  rules:
+   - when: never
+
+devel-flashable:
+  rules:
+   - when: never
+
 build-beyond0lte:
-  stage: build
-  script:
-    - apt update
-    - apt install android-tools-mkbootimg bc bison build-essential ca-certificates cpio curl flex git kmod libssl-dev libtinfo5 python2 sudo unzip wget xz-utils -y --no-install-recommends
-    - ln -sf python2.7 /usr/bin/python
-    - wget https://raw.githubusercontent.com/LineageOS/android_system_core/lineage-17.1/mkbootimg/mkbootimg.py -O /usr/bin/mkbootimg
-    - ln -s deviceinfo-beyond0lte deviceinfo
-    - ./build.sh
-  artifacts:
-    paths:
-      - out/*
-
-flashable-beyond0lte:
-  stage: deploy
-  script:
-    - apt update
-    - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
-    - ln -s deviceinfo-beyond0lte deviceinfo
-    - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
-    - ./build/fetch-and-prepare-latest-ota.sh "16.04/arm64/android9/devel" "$DEVICE" ota
-    - mkdir -p out
-    - ./build/system-image-from-ota.sh ota/ubuntu_command out
-  artifacts:
-    paths:
-      - out/boot.img
-      - out/system.img
-  when: manual
-
-devel-flashable-beyond0lte:
-  stage: deploy
-  script:
-    - apt update
-    - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools -b halium-12 build
-    - ln -s deviceinfo-beyond0lte deviceinfo
-    - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
-    - ./build/prepare-fake-ota.sh out/device_${DEVICE}_usrmerge.tar.xz ota
-    - mkdir -p out
-    - ./build/system-image-from-ota.sh ota/ubuntu_command out
-  artifacts:
-    paths:
-      - out/boot.img
-      - out/system.img
-
-build-beyond2lte:
-  stage: build
-  script:
-    - apt update
-    - apt install android-tools-mkbootimg bc bison build-essential ca-certificates cpio curl flex git kmod libssl-dev libtinfo5 python2 sudo unzip wget xz-utils -y --no-install-recommends
-    - ln -sf python2.7 /usr/bin/python
-    - wget https://raw.githubusercontent.com/LineageOS/android_system_core/lineage-17.1/mkbootimg/mkbootimg.py -O /usr/bin/mkbootimg
-    - ln -s deviceinfo-beyond2lte deviceinfo
-    - ./build.sh
-  artifacts:
-    paths:
-      - out/*
-
-flashable-beyond2lte:
-  stage: deploy
-  script:
-    - apt update
-    - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
-    - ln -s deviceinfo-beyond2lte deviceinfo
-    - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
-    - ./build/fetch-and-prepare-latest-ota.sh "16.04/arm64/android9/devel" "$DEVICE" ota
-    - mkdir -p out
-    - ./build/system-image-from-ota.sh ota/ubuntu_command out
-  artifacts:
-    paths:
-      - out/boot.img
-      - out/system.img
-  when: manual
-
-devel-flashable-beyond2lte:
-  stage: deploy
-  script:
-    - apt update
-    - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools -b halium-12 build
-    - ln -s deviceinfo-beyond2lte deviceinfo
-    - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
-    - ./build/prepare-fake-ota.sh out/device_${DEVICE}_usrmerge.tar.xz ota
-    - mkdir -p out
-    - ./build/system-image-from-ota.sh ota/ubuntu_command out
-  artifacts:
-    paths:
-      - out/boot.img
-      - out/system.img
+  extends: build
+  before_script:
+    - ln -sf deviceinfo-beyond0lte deviceinfo
+  rules:
+   - if: $CI_PIPELINE_SOURCE == "push"
 
 build-beyond1lte:
-  stage: build
-  script:
-    - apt update
-    - apt install android-tools-mkbootimg bc bison build-essential ca-certificates cpio curl flex git kmod libssl-dev libtinfo5 python2 sudo unzip wget xz-utils -y --no-install-recommends
-    - ln -sf python2.7 /usr/bin/python
-    - wget https://raw.githubusercontent.com/LineageOS/android_system_core/lineage-17.1/mkbootimg/mkbootimg.py -O /usr/bin/mkbootimg
-    - ln -s deviceinfo-beyond1lte deviceinfo
-    - ./build.sh
-  artifacts:
-    paths:
-      - out/*
+  extends: build
+  before_script:
+    - ln -sf deviceinfo-beyond1lte deviceinfo
+  rules:
+   - if: $CI_PIPELINE_SOURCE == "push"
 
-flashable-beyond1lte:
-  stage: deploy
-  script:
-    - apt update
-    - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
-    - ln -s deviceinfo-beyond1lte deviceinfo
-    - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
-    - ./build/fetch-and-prepare-latest-ota.sh "16.04/arm64/android9/devel" "$DEVICE" ota
-    - mkdir -p out
-    - ./build/system-image-from-ota.sh ota/ubuntu_command out
-  artifacts:
-    paths:
-      - out/boot.img
-      - out/system.img
-  when: manual
-
-devel-flashable-beyond1lte:
-  stage: deploy
-  script:
-    - apt update
-    - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools -b halium-12 build
-    - ln -s deviceinfo-beyond1lte deviceinfo
-    - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
-    - ./build/prepare-fake-ota.sh out/device_${DEVICE}_usrmerge.tar.xz ota
-    - mkdir -p out
-    - ./build/system-image-from-ota.sh ota/ubuntu_command out
-  artifacts:
-    paths:
-      - out/boot.img
-      - out/system.img
+build-beyond2lte:
+  extends: build
+  before_script:
+    - ln -sf deviceinfo-beyond2lte deviceinfo
+  rules:
+   - if: $CI_PIPELINE_SOURCE == "push"
 
 build-d1:
-  stage: build
-  script:
-    - apt update
-    - apt install android-tools-mkbootimg bc bison build-essential ca-certificates cpio curl flex git kmod libssl-dev libtinfo5 python2 sudo unzip wget xz-utils -y --no-install-recommends
-    - ln -sf python2.7 /usr/bin/python
-    - wget https://raw.githubusercontent.com/LineageOS/android_system_core/lineage-17.1/mkbootimg/mkbootimg.py -O /usr/bin/mkbootimg
-    - ln -s deviceinfo-d1 deviceinfo
-    - ./build.sh
-  artifacts:
-    paths:
-      - out/*
-
-flashable-d1:
-  stage: deploy
-  script:
-    - apt update
-    - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
-    - ln -s deviceinfo-d1 deviceinfo
-    - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
-    - ./build/fetch-and-prepare-latest-ota.sh "20.04/arm64/android9plus/devel" "$DEVICE" ota
-    - mkdir -p out
-    - ./build/system-image-from-ota.sh ota/ubuntu_command out
-  artifacts:
-    paths:
-      - out/boot.img
-      - out/system.img
-  when: manual
-
-devel-flashable-d1:
-  stage: deploy
-  script:
-    - apt update
-    - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools -b halium-12 build
-    - ln -s deviceinfo-d1 deviceinfo
-    - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
-    - ./build/prepare-fake-ota.sh out/device_${DEVICE}_usrmerge.tar.xz ota
-    - mkdir -p out
-    - ./build/system-image-from-ota.sh ota/ubuntu_command out
-  artifacts:
-    paths:
-      - out/boot.img
-      - out/system.img
+  extends: build
+  before_script:
+    - ln -sf deviceinfo-d1 deviceinfo
+  rules:
+   - if: $CI_PIPELINE_SOURCE == "push"
 
 build-d1x:
-  stage: build
-  script:
-    - apt update
-    - apt install android-tools-mkbootimg bc bison build-essential ca-certificates cpio curl flex git kmod libssl-dev libtinfo5 python2 sudo unzip wget xz-utils -y --no-install-recommends
-    - ln -sf python2.7 /usr/bin/python
-    - wget https://raw.githubusercontent.com/LineageOS/android_system_core/lineage-17.1/mkbootimg/mkbootimg.py -O /usr/bin/mkbootimg
-    - ln -s deviceinfo-d1x deviceinfo
-    - ./build.sh
-  artifacts:
-    paths:
-      - out/*
-
-flashable-d1x:
-  stage: deploy
-  script:
-    - apt update
-    - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
-    - ln -s deviceinfo-d1x deviceinfo
-    - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
-    - ./build/fetch-and-prepare-latest-ota.sh "20.04/arm64/android9plus/devel" "$DEVICE" ota
-    - mkdir -p out
-    - ./build/system-image-from-ota.sh ota/ubuntu_command out
-  artifacts:
-    paths:
-      - out/boot.img
-      - out/system.img
-  when: manual
-
-devel-flashable-d1x:
-  stage: deploy
-  script:
-    - apt update
-    - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools -b halium-12 build
-    - ln -s deviceinfo-d1x deviceinfo
-    - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
-    - ./build/prepare-fake-ota.sh out/device_${DEVICE}_usrmerge.tar.xz ota
-    - mkdir -p out
-    - ./build/system-image-from-ota.sh ota/ubuntu_command out
-  artifacts:
-    paths:
-      - out/boot.img
-      - out/system.img
+  extends: build
+  before_script:
+    - ln -sf deviceinfo-d1x deviceinfo
+  rules:
+   - if: $CI_PIPELINE_SOURCE == "push"
 
 build-d2s:
-  stage: build
-  script:
-    - apt update
-    - apt install android-tools-mkbootimg bc bison build-essential ca-certificates cpio curl flex git kmod libssl-dev libtinfo5 python2 sudo unzip wget xz-utils -y --no-install-recommends
-    - ln -sf python2.7 /usr/bin/python
-    - wget https://raw.githubusercontent.com/LineageOS/android_system_core/lineage-17.1/mkbootimg/mkbootimg.py -O /usr/bin/mkbootimg
-    - ln -s deviceinfo-d2s deviceinfo
-    - ./build.sh
-  artifacts:
-    paths:
-      - out/*
-
-flashable-d2s:
-  stage: deploy
-  script:
-    - apt update
-    - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
-    - ln -s deviceinfo-d2s deviceinfo
-    - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
-    - ./build/fetch-and-prepare-latest-ota.sh "20.04/arm64/android9plus/devel" "$DEVICE" ota
-    - mkdir -p out
-    - ./build/system-image-from-ota.sh ota/ubuntu_command out
-  artifacts:
-    paths:
-      - out/boot.img
-      - out/system.img
-  when: manual
-
-devel-flashable-d2s:
-  stage: deploy
-  script:
-    - apt update
-    - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools -b halium-12 build
-    - ln -s deviceinfo-d2s deviceinfo
-    - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
-    - ./build/prepare-fake-ota.sh out/device_${DEVICE}_usrmerge.tar.xz ota
-    - mkdir -p out
-    - ./build/system-image-from-ota.sh ota/ubuntu_command out
-  artifacts:
-    paths:
-      - out/boot.img
-      - out/system.img
+  extends: build
+  before_script:
+    - ln -sf deviceinfo-d2s deviceinfo
+  rules:
+   - if: $CI_PIPELINE_SOURCE == "push"
 
 build-d2x:
-  stage: build
-  script:
-    - apt update
-    - apt install android-tools-mkbootimg bc bison build-essential ca-certificates cpio curl flex git kmod libssl-dev libtinfo5 python2 sudo unzip wget xz-utils -y --no-install-recommends
-    - ln -sf python2.7 /usr/bin/python
-    - wget https://raw.githubusercontent.com/LineageOS/android_system_core/lineage-17.1/mkbootimg/mkbootimg.py -O /usr/bin/mkbootimg
-    - ln -s deviceinfo-d2x deviceinfo
-    - ./build.sh
-  artifacts:
-    paths:
-      - out/*
+  extends: build
+  before_script:
+    - ln -sf deviceinfo-d2x deviceinfo
+  rules:
+   - if: $CI_PIPELINE_SOURCE == "push"
 
-flashable-d2x:
-  stage: deploy
-  script:
-    - apt update
-    - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools build
-    - ln -s deviceinfo-d2x deviceinfo
-    - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
-    - ./build/fetch-and-prepare-latest-ota.sh "20.04/arm64/android9plus/devel" "$DEVICE" ota
-    - mkdir -p out
-    - ./build/system-image-from-ota.sh ota/ubuntu_command out
-  artifacts:
-    paths:
-      - out/boot.img
-      - out/system.img
-  when: manual
+devel-flashable-beyond0lte:
+  extends: [devel-flashable]
+  needs: [build-beyond0lte]
+  before_script:
+    - ln -sf deviceinfo-beyond0lte deviceinfo
+  rules:
+   - if: $CI_PIPELINE_SOURCE == "push"
+
+devel-flashable-beyond1lte:
+  extends: [devel-flashable]
+  needs: [build-beyond1lte]
+  before_script:
+    - ln -sf deviceinfo-beyond1lte deviceinfo
+  rules:
+   - if: $CI_PIPELINE_SOURCE == "push"
+
+devel-flashable-beyond2lte:
+  extends: [devel-flashable]
+  needs: [build-beyond2lte]
+  before_script:
+    - ln -sf deviceinfo-beyond2lte deviceinfo
+  rules:
+   - if: $CI_PIPELINE_SOURCE == "push"
+
+devel-flashable-d1:
+  extends: [devel-flashable]
+  needs: [build-d1]
+  before_script:
+    - ln -sf deviceinfo-d1 deviceinfo
+  rules:
+   - if: $CI_PIPELINE_SOURCE == "push"
+
+devel-flashable-d1x:
+  extends: [devel-flashable]
+  needs: [build-d1x]
+  before_script:
+    - ln -sf deviceinfo-d1x deviceinfo
+  rules:
+   - if: $CI_PIPELINE_SOURCE == "push"
+
+devel-flashable-d2s:
+  extends: [devel-flashable]
+  needs: [build-d2s]
+  before_script:
+    - ln -sf deviceinfo-d2s deviceinfo
+  rules:
+   - if: $CI_PIPELINE_SOURCE == "push"
 
 devel-flashable-d2x:
-  stage: deploy
-  script:
-    - apt update
-    - apt install -y git img2simg jq sudo wget xz-utils
-    - git clone https://gitlab.com/ubports/community-ports/halium-generic-adaptation-build-tools -b halium-12 build
-    - ln -s deviceinfo-d2x deviceinfo
-    - DEVICE="$(source deviceinfo && echo $deviceinfo_codename)"
-    - ./build/prepare-fake-ota.sh out/device_${DEVICE}_usrmerge.tar.xz ota
-    - mkdir -p out
-    - ./build/system-image-from-ota.sh ota/ubuntu_command out
-  artifacts:
-    paths:
-      - out/boot.img
-      - out/system.img
+  extends: [devel-flashable]
+  needs: [build-d2x]
+  before_script:
+    - ln -sf deviceinfo-d2x deviceinfo
+  rules:
+   - if: $CI_PIPELINE_SOURCE == "push"
+
+flashable-beyond0lte:
+  extends: [flashable]
+  needs: [build-beyond0lte]
+  before_script:
+    - ln -sf deviceinfo-beyond0lte deviceinfo
+  when: manual
+
+flashable-beyond1lte:
+  extends: [flashable]
+  needs: [build-beyond1lte]
+  before_script:
+    - ln -sf deviceinfo-beyond1lte deviceinfo
+  when: manual
+
+flashable-beyond2lte:
+  extends: [flashable]
+  needs: [build-beyond2lte]
+  before_script:
+    - ln -sf deviceinfo-beyond2lte deviceinfo
+  when: manual
+
+flashable-d1:
+  extends: [flashable]
+  needs: [build-d1]
+  before_script:
+    - ln -sf deviceinfo-d1 deviceinfo
+  when: manual
+
+flashable-d1x:
+  extends: [flashable]
+  needs: [build-d1x]
+  before_script:
+    - ln -sf deviceinfo-d1x deviceinfo
+  when: manual
+
+flashable-d2s:
+  extends: [flashable]
+  needs: [build-d2s]
+  before_script:
+    - ln -sf deviceinfo-d2s deviceinfo
+  when: manual
+
+flashable-d2x:
+  extends: [flashable]
+  needs: [build-d2x]
+  before_script:
+    - ln -sf deviceinfo-d2x deviceinfo
+  when: manual
