@@ -9,6 +9,8 @@ deviceinfo_kernel_defconfig="exynos9820-beyond2lte_defconfig"
 deviceinfo_kernel_cmdline="systempart=/dev/disk/by-partlabel/system"
 deviceinfo_kernel_clang_compile="true"
 deviceinfo_kernel_image_name="Image"
+# Use non-dynparts ramdisk due to size limits
+deviceinfo_prebuilt_boot_ramdisk_source="https://github.com/Halium/initramfs-tools-halium/releases/download/continuous/initrd.img-touch-arm64"
 deviceinfo_flash_pagesize="2048"
 deviceinfo_flash_offset_base="0x10000000"
 deviceinfo_flash_offset_kernel="0x00008000"
